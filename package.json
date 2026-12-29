@@ -1,0 +1,20 @@
+{
+  "name": "icc-stremio",
+  "version": "1.0.0",
+  "description": "Stremio addon for the ICC FTP servers: streams on Cinemeta titles plus ICC catalogs",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "start": "node index.js",
+    "tunnel": "node index.js --tunnel",
+    "index": "node scripts/build-index.js",
+    "test": "node --test",
+    "publish-index": "node scripts/publish-index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "stremio-addon-sdk": "^1.6.10"
+  }
+}

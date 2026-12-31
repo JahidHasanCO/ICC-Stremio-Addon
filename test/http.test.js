@@ -38,3 +38,20 @@ test('the install page is never cached, so deploys show at once', () => {
   assert.equal(headers['cache-control'], 'no-store');
   assert.equal(headers['cdn-cache-control'], undefined);
 });
+
+test('the manifest is never cached either', async () => {
+  const http = require('node:http');
+  const { Store } = require('../src/store');
+  const { createHandler } = require('../src/http');
+  const server = http.createServer(createHandler(new Store()));
+  await new Promise((r) => server.listen(0, r));
+  try {
+    const res = await fetch(`http://127.0.0.1:${server.address().port}/manifest.json`);
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('cache-control'), 'no-store');
+    assert.equal(res.headers.get('cdn-cache-control'), null);
+    assert.equal((await res.json()).id, 'community.icc.ftp');
+  } finally {
+    server.close();
+  }
+});

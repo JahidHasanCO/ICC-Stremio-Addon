@@ -45,6 +45,9 @@ function createHandler(store) {
       return;
     }
 
+    // Same for the manifest: a cached copy would hide new catalogs for hours.
+    if (path === '/manifest.json') res.setHeader('Cache-Control', 'no-store');
+
     // Let a CDN (Cloudflare on Beamup) cache whatever the addon marks cacheable.
     const setHeader = res.setHeader.bind(res);
     res.setHeader = (name, value) => {

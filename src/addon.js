@@ -50,6 +50,12 @@ function manifestWith(store, maxGenres) {
     idPrefixes: ['tt', PREFIX],
     catalogs,
     behaviorHints: { adult: false, p2p: false },
+    // Proves ownership of the listing on stremio-addons.net.
+    stremioAddonsConfig: {
+      issuer: 'https://stremio-addons.net',
+      signature:
+        'eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..zoUKtQV4QmwSMBCuaD6CBQ.iRELjoNfBJywL7kPQL2ANuvlD4elVVdHL7AwNZhde6ul5N91CEh9jTZpC4TuHV4Uj6gsaZ5TN19Nurgmr18SCkqW3x36emabMcDyvinPoeiViidIWHtzfpD9t9wqoqsN.l5mLW38rzwRvBqf6AL5dWA',
+    },
   };
 }
 
